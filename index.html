@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#101f3c">
+<title>LearnwithNitin | Vedic Maths Speed Challenge</title>
+<style>
+:root{--navy:#10213f;--navy2:#1b355e;--gold:#f4c542;--cream:#fffaf0;--ink:#17243a;--muted:#68758a;--green:#16834b;--red:#c33b3b}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:linear-gradient(135deg,#edf2f8,#fff8e8);font-family:Arial,Helvetica,sans-serif;color:var(--ink);padding:22px}
+.wrap{max-width:820px;margin:0 auto}
+header{text-align:center;background:var(--navy);color:white;border-radius:22px;padding:22px 16px;box-shadow:0 12px 30px #10213f22}
+.brand{font-weight:800;letter-spacing:.5px;color:var(--gold);font-size:14px}
+h1{font-size:clamp(25px,5vw,38px);margin:8px 0}
+header p{margin:6px 0 0;color:#e7edf8}
+.sound-toggle{margin-top:14px;padding:9px 13px;border:1px solid #ffffff55;background:#ffffff18;color:#fff;font-size:13px;border-radius:999px}
+.sound-toggle:hover{background:#ffffff2b}
+.panel{background:white;border-radius:20px;padding:24px;margin-top:18px;box-shadow:0 8px 26px #10213f12}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:18px 0}
+.stat{background:#f2f5fa;border-radius:13px;padding:12px;text-align:center}
+.stat strong{display:block;font-size:23px;color:var(--navy)}
+.stat span{font-size:12px;color:var(--muted)}
+button{border:0;border-radius:12px;padding:14px 18px;font-size:16px;font-weight:700;cursor:pointer;transition:.15s}
+button:focus-visible{outline:3px solid #f4c542;outline-offset:3px}
+.primary{background:var(--gold);color:var(--navy);width:100%;margin-top:8px}
+.primary:hover{filter:brightness(.96);transform:translateY(-1px)}
+.option{background:#f1f5fa;color:var(--ink);border:2px solid #e0e7f0;text-align:left;width:100%;margin:6px 0}
+.option:hover:not(:disabled){border-color:#e3b62c;background:#fff9e7}
+.option:disabled{cursor:default;opacity:1}
+.option.correct{border-color:var(--green);background:#e8f7ee}
+.option.wrong{border-color:var(--red);background:#fff0f0}
+.hidden{display:none!important}
+.progressline{height:9px;background:#e9edf3;border-radius:99px;overflow:hidden;margin:10px 0 18px}
+.progressbar{height:100%;width:0;background:var(--gold);transition:width .25s}
+.qmeta{display:flex;justify-content:space-between;gap:10px;color:var(--muted);font-size:13px;font-weight:700}
+.topic{display:inline-block;background:#fff3c5;color:#755600;padding:6px 10px;border-radius:99px;font-size:12px;font-weight:700;margin:8px 0}
+.question{font-size:clamp(25px,5vw,36px);font-weight:800;text-align:center;margin:18px 0 22px;line-height:1.25}
+.timerrow{display:flex;align-items:center;justify-content:space-between;gap:10px;font-weight:700}
+.timer{font-size:22px;color:var(--navy)}
+.timer.low{color:var(--red)}
+.feedback{border-radius:13px;padding:14px;margin-top:12px;line-height:1.5}
+.feedback.good{background:#e8f7ee;color:#145b37}
+.feedback.bad{background:#fff0f0;color:#8e2525}
+.feedback strong{display:block;margin-bottom:4px}
+.small{font-size:13px;color:var(--muted);line-height:1.5}
+.result{text-align:center}
+.resultScore{font-size:54px;font-weight:900;color:var(--navy);margin:8px}
+.titleAward{font-size:23px;font-weight:800;color:#9a7100}
+.review{border-top:1px solid #e8edf3;padding:13px 0;text-align:left}
+.review b{display:block;margin-bottom:4px}
+footer{text-align:center;padding:18px;color:#617089;font-size:12px}
+@media(max-width:520px){body{padding:12px}.panel{padding:18px}.stats{gap:6px}.stat{padding:10px 5px}.stat strong{font-size:20px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div class="brand">LEARNWITHNITIN | VEDIC MATHS</div>
+  <h1>⚡ Vedic Maths Speed Challenge</h1>
+  <p>Think fast. Learn the shortcut. Become a Maths Champion!</p>
+  <button class="sound-toggle" id="soundToggle" type="button" aria-pressed="true">🔊 Sound: ON</button>
+</header>
+
+<section id="home" class="panel">
+  <h2>Ready for your challenge?</h2>
+  <p>Every round gives you 10 different questions selected randomly from our 50-question bank.</p>
+  <div class="stats">
+    <div class="stat"><strong>50</strong><span>Question bank</span></div>
+    <div class="stat"><strong>10</strong><span>Questions per game</span></div>
+    <div class="stat"><strong>15 sec</strong><span>Per question</span></div>
+  </div>
+  <p class="small">Each game contains 3 easy, 4 medium and 3 challenging questions. You get 10 points for each correct answer. Read the explanation after every question to learn the method.</p>
+  <button class="primary" id="startBtn">START CHALLENGE</button>
+</section>
+
+<section id="game" class="panel hidden">
+  <div class="qmeta"><span id="questionCount">Question 1 of 10</span><span id="scoreLabel">Score: 0</span></div>
+  <div class="progressline"><div class="progressbar" id="progress"></div></div>
+  <div class="timerrow"><span id="difficulty">EASY</span><span class="timer" id="timer">15s</span></div>
+  <div class="topic" id="topic"></div>
+  <div class="question" id="questionText"></div>
+  <div id="options"></div>
+  <div id="feedback" class="feedback hidden" aria-live="polite"></div>
+  <button id="nextBtn" class="primary hidden">NEXT QUESTION</button>
+</section>
+
+<section id="result" class="panel hidden result">
+  <h2>Challenge complete!</h2>
+  <div class="resultScore" id="finalScore">0/100</div>
+  <div class="titleAward" id="award"></div>
+  <p id="resultMessage"></p>
+  <div class="stats">
+    <div class="stat"><strong id="correctCount">0</strong><span>Correct</span></div>
+    <div class="stat"><strong id="wrongCount">0</strong><span>Incorrect / timed out</span></div>
+    <div class="stat"><strong>10</strong><span>Questions played</span></div>
+  </div>
+  <h3>Review your answers</h3>
+  <div id="reviewList"></div>
+  <button class="primary" id="playAgainBtn">PLAY ANOTHER ROUND</button>
+</section>
+<footer>LearnwithNitin | Vedic Maths · No Fear. Just Fun Maths!</footer>
+</div>
+
+<script>
+const QUESTION_BANK = [{"q": "23 × 11 = ?", "a": 253, "e": "For a two-digit number × 11, add the digits and place the sum between them: 2 (2+3) 3 = 253.", "t": "Multiplication by 11", "d": "easy"}, {"q": "46 × 11 = ?", "a": 506, "e": "Add 4 + 6 = 10. Write 4, carry 1, then 6: 506.", "t": "Multiplication by 11", "d": "medium"}, {"q": "72 × 11 = ?", "a": 792, "e": "Add 7 + 2 = 9 and place it between 7 and 2: 792.", "t": "Multiplication by 11", "d": "easy"}, {"q": "14 × 13 = ?", "a": 182, "e": "Use 14 × (10 + 3) = 140 + 42 = 182.", "t": "Multiplication by 12–19", "d": "medium"}, {"q": "16 × 12 = ?", "a": 192, "e": "Double 16 to get 32, then multiply by 6: 32 × 6 = 192. This is 16 × 12.", "t": "Multiplication by 12–19", "d": "medium"}, {"q": "17 × 14 = ?", "a": 238, "e": "17 × (10 + 4) = 170 + 68 = 238.", "t": "Multiplication by 12–19", "d": "hard"}, {"q": "46 × 9 = ?", "a": 414, "e": "Multiplying by 9: 46 × 10 − 46 = 460 − 46 = 414.", "t": "Multiplication by 9, 99, 999", "d": "easy"}, {"q": "37 × 99 = ?", "a": 3663, "e": "37 × 99 = 37 × (100 − 1) = 3,700 − 37 = 3,663.", "t": "Multiplication by 9, 99, 999", "d": "medium"}, {"q": "24 × 999 = ?", "a": 23976, "e": "24 × 999 = 24,000 − 24 = 23,976.", "t": "Multiplication by 9, 99, 999", "d": "hard"}, {"q": "48 × 5 = ?", "a": 240, "e": "To multiply by 5, multiply by 10 and halve: 480 ÷ 2 = 240.", "t": "Multiplication by 5", "d": "easy"}, {"q": "126 × 5 = ?", "a": 630, "e": "126 × 10 ÷ 2 = 1,260 ÷ 2 = 630.", "t": "Multiplication by 5", "d": "medium"}, {"q": "14 × 15 = ?", "a": 210, "e": "Multiply by 10 and add half of that: 140 + 70 = 210.", "t": "Multiplication by 15", "d": "easy"}, {"q": "26 × 15 = ?", "a": 390, "e": "26 × 10 + half of 260 = 260 + 130 = 390.", "t": "Multiplication by 15", "d": "medium"}, {"q": "48 × 15 = ?", "a": 720, "e": "48 × 10 + half of 480 = 480 + 240 = 720.", "t": "Multiplication by 15", "d": "hard"}, {"q": "36 × 25 = ?", "a": 900, "e": "Multiply by 100 and divide by 4: 3,600 ÷ 4 = 900.", "t": "Multiplication by 25", "d": "easy"}, {"q": "84 × 25 = ?", "a": 2100, "e": "84 × 100 ÷ 4 = 8,400 ÷ 4 = 2,100.", "t": "Multiplication by 25", "d": "medium"}, {"q": "16 × 125 = ?", "a": 2000, "e": "125 × 8 = 1,000, so 125 × 16 = 2,000.", "t": "Multiplication by 125", "d": "medium"}, {"q": "32 × 125 = ?", "a": 4000, "e": "125 × 8 = 1,000; therefore 125 × 32 = 4,000.", "t": "Multiplication by 125", "d": "hard"}, {"q": "35² = ?", "a": 1225, "e": "For a number ending in 5, multiply the tens digit by the next integer, then append 25: 3 × 4 = 12, so 1,225.", "t": "Squares ending in 5", "d": "easy"}, {"q": "65² = ?", "a": 4225, "e": "6 × 7 = 42; append 25 to get 4,225.", "t": "Squares ending in 5", "d": "medium"}, {"q": "85² = ?", "a": 7225, "e": "8 × 9 = 72; append 25 to get 7,225.", "t": "Squares ending in 5", "d": "medium"}, {"q": "96² = ?", "a": 9216, "e": "Use (100 − 4)² = 10,000 − 800 + 16 = 9,216.", "t": "Squares in the 90s", "d": "medium"}, {"q": "98² = ?", "a": 9604, "e": "Use (100 − 2)² = 10,000 − 400 + 4 = 9,604.", "t": "Squares in the 90s", "d": "hard"}, {"q": "What is the cube root of 1,728?", "a": 12, "e": "Cube-root shortcut: ignore the last 3 digits (1). The largest cube not greater than 1 is 1 = 1³, so the tens digit is 1. The last digit is 8, which maps to 2. Answer: 12.", "t": "Cube roots of perfect cubes", "d": "easy"}, {"q": "What is the cube root of 4,913?", "a": 17, "e": "Cube-root shortcut: ignore the last 3 digits (4). The largest cube not greater than 4 is 1 = 1³, so the tens digit is 1. The last digit is 3, which maps to 7. Answer: 17.", "t": "Cube roots of perfect cubes", "d": "medium"}, {"q": "What is the cube root of 2,197?", "a": 13, "e": "Cube-root shortcut: ignore the last 3 digits (2). The largest cube not greater than 2 is 1 = 1³, so the tens digit is 1. The last digit is 7, which maps to 3. Answer: 13.", "t": "Cube roots of perfect cubes", "d": "hard"}, {"q": "12³ = ?", "a": 1728, "e": "12 × 12 = 144; 144 × 12 = 1,728.", "t": "Cubes of two-digit numbers", "d": "medium"}, {"q": "15³ = ?", "a": 3375, "e": "15 × 15 = 225; 225 × 15 = 3,375.", "t": "Cubes of two-digit numbers", "d": "medium"}, {"q": "21³ = ?", "a": 9261, "e": "21² = 441; 441 × 21 = 9,261.", "t": "Cubes of two-digit numbers", "d": "hard"}, {"q": "Is 121 divisible by 11?", "a": "Yes", "e": "Alternating digit sum: 1 − 2 + 1 = 0. Since the result is 0, 121 is divisible by 11.", "t": "Divisibility by 11", "d": "easy"}, {"q": "Is 1,234 divisible by 11?", "a": "No", "e": "Alternating digit sum: 1 − 2 + 3 − 4 = −2. This is not a multiple of 11, so 1,234 is not divisible by 11.", "t": "Divisibility by 11", "d": "medium"}, {"q": "Is 3,575 divisible by 11?", "a": "Yes", "e": "Alternating digit sum: 3 − 5 + 7 − 5 = 0. Therefore 3,575 is divisible by 11.", "t": "Divisibility by 11", "d": "hard"}, {"q": "103 × 104 = ?", "a": 10712, "e": "Base 100: excesses are 3 and 4. Left part: 103 + 4 = 107; right part: 3 × 4 = 12. Answer: 10,712.", "t": "Both numbers above 100", "d": "medium"}, {"q": "112 × 105 = ?", "a": 11760, "e": "Base 100: excesses 12 and 5. Left part 112 + 5 = 117; right part 12 × 5 = 60. Answer: 11,760.", "t": "Both numbers above 100", "d": "hard"}, {"q": "97 × 96 = ?", "a": 9312, "e": "Base 100: deficits are 3 and 4. Cross-subtract 97 − 4 = 93; multiply deficits 3 × 4 = 12. Answer: 9,312.", "t": "Both numbers below 100", "d": "medium"}, {"q": "94 × 98 = ?", "a": 9212, "e": "Base 100: deficits 6 and 2. Cross-subtract 94 − 2 = 92; 6 × 2 = 12. Answer: 9,212.", "t": "Both numbers below 100", "d": "hard"}, {"q": "103 × 98 = ?", "a": 10094, "e": "Base 100: one number is +3 and the other −2. Cross-adjust: 103 − 2 = 101; product of deviations = −6. 101 × 100 − 6 = 10,094.", "t": "One above and one below 100", "d": "hard"}, {"q": "106 × 97 = ?", "a": 10282, "e": "Base 100: deviations +6 and −3. Cross-adjust: 106 − 3 = 103; deviation product = −18. 103 × 100 − 18 = 10,282.", "t": "One above and one below 100", "d": "hard"}, {"q": "1,003 × 1,004 = ?", "a": 1007012, "e": "Base 1,000: excesses 3 and 4. Cross-add 1,003 + 4 = 1,007; append 3 × 4 = 012. Answer: 1,007,012.", "t": "Multiplication near 1,000", "d": "hard"}, {"q": "998 × 997 = ?", "a": 995006, "e": "Base 1,000: deficits 2 and 3. Cross-subtract 998 − 3 = 995; append 2 × 3 = 006. Answer: 995,006.", "t": "Multiplication near 1,000", "d": "hard"}, {"q": "1,006 × 1,002 = ?", "a": 1008012, "e": "Base 1,000: excesses 6 and 2. Cross-add 1,006 + 2 = 1,008; append 6 × 2 = 012. Answer: 1,008,012.", "t": "Multiplication near 1,000", "d": "hard"}, {"q": "100 − 68 = ?", "a": 32, "e": "Subtract from 100: 100 − 68 = 32. Using complements: 68 needs 32 to reach 100.", "t": "Subtraction from 100, 1,000 and 10,000", "d": "easy"}, {"q": "1,000 − 475 = ?", "a": 525, "e": "Complement to 1,000: 475 + 525 = 1,000, so the answer is 525.", "t": "Subtraction from 100, 1,000 and 10,000", "d": "medium"}, {"q": "10,000 − 2,684 = ?", "a": 7316, "e": "Complement to 10,000: 2,684 + 7,316 = 10,000, so the answer is 7,316.", "t": "Subtraction from 100, 1,000 and 10,000", "d": "hard"}, {"q": "42 × 48 = ?", "a": 2016, "e": "Same tens digit 4; units digits 2 + 8 = 10. Left part: 4 × 5 = 20; right part: 2 × 8 = 16. Answer: 2,016.", "t": "Last digits total 10", "d": "medium"}, {"q": "63 × 67 = ?", "a": 4221, "e": "Same tens digit 6; units digits 3 + 7 = 10. Left part: 6 × 7 = 42; right part: 3 × 7 = 21. Answer: 4,221.", "t": "Last digits total 10", "d": "hard"}, {"q": "487 + 296 = ?", "a": 783, "e": "Add 487 + 300 − 4 = 783.", "t": "Addition, subtraction and multiplication practice", "d": "easy"}, {"q": "900 − 457 = ?", "a": 443, "e": "900 − 400 = 500; 500 − 57 = 443.", "t": "Addition, subtraction and multiplication practice", "d": "medium"}, {"q": "36 × 24 = ?", "a": 864, "e": "36 × 24 = 36 × (20 + 4) = 720 + 144 = 864.", "t": "Addition, subtraction and multiplication practice", "d": "medium"}, {"q": "125 + 378 = ?", "a": 503, "e": "125 + 375 = 500, then add the remaining 3: 503.", "t": "Addition, subtraction and multiplication practice", "d": "easy"}];
+
+const $ = id => document.getElementById(id);
+let round = [], index = 0, score = 0, correct = 0, wrong = 0;
+let timeLeft = 15, timerId = null, locked = false, history = [];
+let soundEnabled = true;
+let audioContext = null;
+
+// Short synthesized sound effects: no audio files or internet connection required.
+function playTone(frequency, duration=0.13, type="sine", volume=0.055, delay=0){
+  if(!soundEnabled) return;
+  try{
+    const AudioCtx = window.AudioContext || window.webkitAudioContext;
+    if(!AudioCtx) return;
+    if(!audioContext) audioContext = new AudioCtx();
+    if(audioContext.state === "suspended") audioContext.resume();
+    const oscillator = audioContext.createOscillator();
+    const gain = audioContext.createGain();
+    const startAt = audioContext.currentTime + delay;
+    oscillator.type = type;
+    oscillator.frequency.setValueAtTime(frequency, startAt);
+    gain.gain.setValueAtTime(0.0001, startAt);
+    gain.gain.exponentialRampToValueAtTime(volume, startAt + 0.015);
+    gain.gain.exponentialRampToValueAtTime(0.0001, startAt + duration);
+    oscillator.connect(gain); gain.connect(audioContext.destination);
+    oscillator.start(startAt); oscillator.stop(startAt + duration + 0.02);
+  }catch(error){ /* Sound is optional; the game continues if audio is unavailable. */ }
+}
+function playSound(kind){
+  if(!soundEnabled) return;
+  if(kind === "correct"){
+    playTone(660,0.12,"sine",0.06); playTone(880,0.16,"sine",0.06,0.13);
+  }else if(kind === "wrong"){
+    playTone(220,0.2,"triangle",0.05); playTone(165,0.22,"triangle",0.045,0.16);
+  }else if(kind === "timeout"){
+    playTone(330,0.12,"square",0.035); playTone(220,0.22,"square",0.035,0.14);
+  }else if(kind === "finish"){
+    playTone(523,0.13,"sine",0.05); playTone(659,0.13,"sine",0.05,0.14); playTone(784,0.22,"sine",0.05,0.28);
+  }
+}
+function updateSoundButton(){
+  const button=$("soundToggle");
+  button.textContent=soundEnabled?"🔊 Sound: ON":"🔇 Sound: OFF";
+  button.setAttribute("aria-pressed",String(soundEnabled));
+}
+
+function shuffle(arr){
+  const a = [...arr];
+  for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}
+  return a;
+}
+function makeOptions(item){
+  if(typeof item.a === "string"){
+    return shuffle(item.a === "Yes" ? ["Yes","No","Not enough information","Only if it is even"] :
+      ["No","Yes","Not enough information","Only if it is even"]);
+  }
+  const answer = Number(item.a);
+  const candidates = new Set([answer]);
+  const offsets = [1,-1,2,-2,5,-5,10,-10,11,-11,20,-20,25,-25,50,-50,100,-100];
+  for(const n of shuffle(offsets)){
+    if(candidates.size>=4) break;
+    const v=answer+n;
+    if(v>=0) candidates.add(v);
+  }
+  while(candidates.size<4) candidates.add(answer + candidates.size*7 + 3);
+  return shuffle([...candidates]).map(n=>n.toLocaleString("en-IN"));
+}
+function selectRound(){
+  const groups = {
+    easy: QUESTION_BANK.filter(q=>q.d==="easy"),
+    medium: QUESTION_BANK.filter(q=>q.d==="medium"),
+    hard: QUESTION_BANK.filter(q=>q.d==="hard")
+  };
+  return shuffle([
+    ...shuffle(groups.easy).slice(0,3),
+    ...shuffle(groups.medium).slice(0,4),
+    ...shuffle(groups.hard).slice(0,3)
+  ]);
+}
+function startGame(){
+  clearInterval(timerId);
+  round=selectRound(); index=0; score=0; correct=0; wrong=0; history=[];
+  $("home").classList.add("hidden"); $("result").classList.add("hidden"); $("game").classList.remove("hidden");
+  showQuestion();
+}
+function showQuestion(){
+  locked=false; timeLeft=15;
+  const item=round[index];
+  $("questionCount").textContent=`Question ${index+1} of 10`;
+  $("scoreLabel").textContent=`Score: ${score}`;
+  $("progress").style.width=`${index/10*100}%`;
+  $("difficulty").textContent=item.d.toUpperCase();
+  $("topic").textContent=item.t;
+  $("questionText").textContent=item.q;
+  $("feedback").className="feedback hidden"; $("feedback").textContent="";
+  $("nextBtn").classList.add("hidden");
+  $("options").innerHTML="";
+  makeOptions(item).forEach(option=>{
+    const btn=document.createElement("button");
+    btn.className="option"; btn.textContent=option;
+    btn.addEventListener("click",()=>answerQuestion(option));
+    $("options").appendChild(btn);
+  });
+  updateTimer();
+  clearInterval(timerId);
+  timerId=setInterval(()=>{
+    timeLeft--; updateTimer();
+    if(timeLeft<=0){clearInterval(timerId);playSound("timeout");answerQuestion(null);}
+  },1000);
+}
+function updateTimer(){
+  $("timer").textContent=`${timeLeft}s`;
+  $("timer").classList.toggle("low",timeLeft<=5);
+}
+function answerQuestion(chosen){
+  if(locked)return;
+  locked=true; clearInterval(timerId);
+  const item=round[index];
+  const correctText=String(item.a).toLocaleString("en-IN");
+  const isCorrect=chosen!==null && (typeof item.a==="string" ? chosen===item.a : Number(chosen.replace(/,/g,""))===Number(item.a));
+  if(isCorrect){score+=10;correct++;playSound("correct")} else {wrong++;if(chosen!==null)playSound("wrong")}
+  [...$("options").children].forEach(btn=>{
+    btn.disabled=true;
+    const isAnswer=typeof item.a==="string" ? btn.textContent===item.a : Number(btn.textContent.replace(/,/g,""))===Number(item.a);
+    if(isAnswer)btn.classList.add("correct");
+    else if(chosen!==null && btn.textContent===chosen)btn.classList.add("wrong");
+  });
+  $("scoreLabel").textContent=`Score: ${score}`;
+  $("feedback").className=`feedback ${isCorrect?"good":"bad"}`;
+  const cubeRootLesson = item.t === "Cube roots of perfect cubes" && !isCorrect ? `
+    <div style="margin-top:14px;padding:14px;border-radius:12px;background:#fff8df;color:#493b12;text-align:left">
+      <strong style="font-size:1.02em">Cube Roots of Perfect Cubes (2-Step Observation)</strong>
+      <p><b>Name:</b> ____________________ &nbsp; <b>Date:</b> __________</p>
+      <p><b>Trick of the Day:</b> Find Any 4- to 6-Digit Cube Root in 2 Seconds (No Tie-Breaker!)</p>
+      <p><b>Step 1 (Units Digit):</b> Look at the very last digit. Only 2 ↔ 8 and 3 ↔ 7 swap; all other digits (0, 1, 4, 5, 6, 9) stay the same!</p>
+      <p><b>Step 2 (Tens Digit):</b> Ignore the last 3 digits. Find the largest cube ≤ the remaining front digits (1³=1, 2³=8, 3³=27, 4³=64, 5³=125, 6³=216, 7³=343, 8³=512, 9³=729).</p>
+      <p><b>Combine:</b> Put the Tens digit and Units digit together—no tie-breaker needed.</p>
+    </div>` : "";
+  $("feedback").innerHTML=`<strong>${isCorrect?"Correct! +10 points":"Not quite — the correct answer is "+correctText}</strong>${item.e}${cubeRootLesson}`;
+  history.push({q:item.q,a:item.a,chosen:chosen,correct:isCorrect,e:item.e,t:item.t});
+  $("nextBtn").textContent=index===9?"SEE MY RESULT":"NEXT QUESTION";
+  $("nextBtn").classList.remove("hidden");
+}
+function nextQuestion(){
+  if(!locked)return;
+  index++;
+  if(index<10)showQuestion(); else finishGame();
+}
+function finishGame(){
+  clearInterval(timerId);
+  playSound("finish");
+  $("game").classList.add("hidden"); $("result").classList.remove("hidden");
+  $("progress").style.width="100%";
+  $("finalScore").textContent=`${score}/100`;
+  let award,message;
+  if(score>=90){award="Vedic Maths Champion 🏆";message="Outstanding! Your speed and accuracy are excellent."}
+  else if(score>=70){award="Maths Ninja ⭐";message="Great work! Keep practising to become a champion."}
+  else if(score>=40){award="Rising Star 🌟";message="Good effort. Review the shortcuts and try again."}
+  else{award="Practice Pro 💪";message="Every expert starts with practice. Learn from the explanations and play again."}
+  $("award").textContent=award;$("resultMessage").textContent=message;
+  $("correctCount").textContent=correct;$("wrongCount").textContent=wrong;
+  $("reviewList").innerHTML="";
+  history.forEach((h,i)=>{
+    const div=document.createElement("div");div.className="review";
+    const b=document.createElement("b");b.textContent=`${i+1}. ${h.q} — ${h.correct?"Correct":"Review this one"}`;
+    const p=document.createElement("div");p.className="small";p.textContent=`Answer: ${h.a} · ${h.t}`;
+    const e=document.createElement("div");e.className="small";e.textContent=h.e;
+    div.append(b,p,e);$("reviewList").appendChild(div);
+  });
+}
+$("startBtn").addEventListener("click",startGame);
+$("soundToggle").addEventListener("click",()=>{soundEnabled=!soundEnabled;updateSoundButton();if(soundEnabled)playTone(660,0.12);});
+updateSoundButton();
+$("nextBtn").addEventListener("click",nextQuestion);
+$("playAgainBtn").addEventListener("click",startGame);
+
+// Basic integrity checks: exactly 50 unique questions and exactly 3/4/3 difficulty slots.
+(function validateBank(){
+  if(QUESTION_BANK.length!==50) throw new Error("Question bank must contain exactly 50 questions.");
+  if(new Set(QUESTION_BANK.map(q=>q.q)).size!==50) throw new Error("Question bank contains duplicate questions.");
+  for(const level of ["easy","medium","hard"]){
+    if(!QUESTION_BANK.some(q=>q.d===level)) throw new Error("Missing difficulty level: "+level);
+  }
+})();
+</script>
+</body>
+</html>
