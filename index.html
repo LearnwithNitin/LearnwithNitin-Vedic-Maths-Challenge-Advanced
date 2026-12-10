@@ -1,6 +1,8 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<script>/* GoatCounter event helper */function gcEvent(p,t){try{if(window.goatcounter&&goatcounter.count)goatcounter.count({path:p,title:t||p,event:true})}catch(e){}}</script>
+
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#101f3c">
@@ -182,7 +184,7 @@ function selectRound(){
     ...shuffle(groups.hard).slice(0,3)
   ]);
 }
-function startGame(){
+function startGame(){gcEvent('vedic-advanced-started','Vedic Advanced started');
   clearInterval(timerId);
   round=selectRound(); index=0; score=0; correct=0; wrong=0; history=[];
   $("home").classList.add("hidden"); $("result").classList.add("hidden"); $("game").classList.remove("hidden");
@@ -251,7 +253,7 @@ function nextQuestion(){
   index++;
   if(index<10)showQuestion(); else finishGame();
 }
-function finishGame(){
+function finishGame(){gcEvent('vedic-advanced-completed','Vedic Advanced completed');
   clearInterval(timerId);
   playSound("finish");
   $("game").classList.add("hidden"); $("result").classList.remove("hidden");
@@ -288,5 +290,7 @@ $("playAgainBtn").addEventListener("click",startGame);
   }
 })();
 </script>
+<script data-goatcounter="https://learnwithnitin.goatcounter.com/count"
+        async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>
